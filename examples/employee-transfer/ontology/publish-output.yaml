@@ -1,0 +1,12 @@
+published_versions:
+  - domain: "organization"
+    version: "1.0.0"
+    path: "ontology/organization/releases/1.0.0.yaml"
+accepted_changes:
+  - "organization@1.0.0#objects.Employee"
+  - "organization@1.0.0#objects.Department"
+  - "organization@1.0.0#value-types.EmployeeId"
+  - "organization@1.0.0#value-types.DepartmentId"
+  - "organization@1.0.0#links.Employee.belongsToDepartment"
+rejected_changes: []
+remaining_questions: []

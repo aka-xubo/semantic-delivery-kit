@@ -1,0 +1,73 @@
+ontology_slice:
+  refs:
+    - ref: "organization@1.0.0#objects.Employee"
+      kind: "OBJECT_TYPE"
+      label: "员工"
+    - ref: "organization@1.0.0#objects.Department"
+      kind: "OBJECT_TYPE"
+      label: "部门"
+    - ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+      kind: "LINK_TYPE"
+      label: "员工属于部门"
+  unresolved_terms: []
+
+requirements:
+  - id: "REQ-001"
+    description: "将员工调入新部门后，员工应归属于新部门，不再归属于原部门。"
+    sources:
+      - type: "user_statement"
+        content: "source/requirement.md"
+    acceptance_criteria: ["AC-001"]
+    status: "UNVERIFIED"
+
+acceptance_criteria:
+  - id: "AC-001"
+    description: "调入完成后，员工的唯一所属部门由原部门变为目标部门。"
+    participants:
+      employee:
+        ontology_ref: "organization@1.0.0#objects.Employee"
+      original_department:
+        ontology_ref: "organization@1.0.0#objects.Department"
+      destination_department:
+        ontology_ref: "organization@1.0.0#objects.Department"
+    preconditions:
+      - relation_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+        subject: "employee"
+        operator: "eq"
+        expected_target: "original_department"
+    action:
+      id: "actions.TransferEmployee"
+      description: "将员工调入目标部门"
+    expected_outcome:
+      relation_expectations:
+        - relation_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+          subject: "employee"
+          operator: "eq"
+          expected_target: "destination_department"
+        - relation_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+          subject: "employee"
+          operator: "neq"
+          expected_target: "original_department"
+    status: "UNVERIFIED"
+
+baseline:
+  id: "BASELINE-001"
+  version: 1
+  status: "FROZEN"
+  confirmed_by: "user"
+  confirmed_at: "2026-07-19T10:10:00+08:00"
+  confirmation_ref: "source/baseline-confirmation.yaml"
+  ontology_refs:
+    - "organization@1.0.0#objects.Employee"
+    - "organization@1.0.0#objects.Department"
+    - "organization@1.0.0#links.Employee.belongsToDepartment"
+  requirements: ["REQ-001"]
+
+baseline_actions:
+  - action_ref: "BASELINE-001@1#actions.TransferEmployee"
+    description: "将员工调入目标部门"
+
+open_questions:
+  - "失效部门是否允许接收员工？"
+  - "谁拥有调动权限？"
+  - "是否需要保留调动历史？"

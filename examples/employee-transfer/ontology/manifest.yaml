@@ -1,0 +1,10 @@
+schema_version: "1.0"
+
+domains:
+  organization:
+    name: "组织管理"
+    description: "定义员工、部门及组织归属关系。"
+    path: "organization"
+    latest: "1.0.0"
+    owner: "OrganizationDomain"
+    status: "CONFIRMED"

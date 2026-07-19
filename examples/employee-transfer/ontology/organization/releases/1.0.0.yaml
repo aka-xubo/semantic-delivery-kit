@@ -1,0 +1,99 @@
+schema_version: "1.0"
+
+ontology:
+  id: "organization"
+  name: "组织管理本体"
+  description: "定义员工、部门及组织归属关系。"
+  version: "1.0.0"
+  status: "CONFIRMED"
+  imports: {}
+  sources:
+    - id: "SRC-001"
+      type: "USER_STATEMENT"
+      locator: "source/requirement.md"
+      summary: "员工当前归属于一个部门，调入后归属于目标部门。"
+      content_ref: "../../../source/requirement.md"
+      status: "AVAILABLE"
+    - id: "SRC-002"
+      type: "USER_CONFIRMATION"
+      locator: "source/ontology-confirmation.yaml"
+      summary: "用户逐项接受本示例的本体候选。"
+      content_ref: "../../../source/ontology-confirmation.yaml"
+      status: "AVAILABLE"
+  confirmation:
+    confirmed_by: "user"
+    confirmed_at: "2026-07-19T10:00:00+08:00"
+
+value_types:
+  EmployeeId:
+    id: "value-types.EmployeeId"
+    label: "员工标识"
+    kind: "SCALAR"
+    base_type: "String"
+    status: "CONFIRMED"
+    source_refs: ["SRC-001", "SRC-002"]
+
+  DepartmentId:
+    id: "value-types.DepartmentId"
+    label: "部门标识"
+    kind: "SCALAR"
+    base_type: "String"
+    status: "CONFIRMED"
+    source_refs: ["SRC-001", "SRC-002"]
+
+object_types:
+  Employee:
+    id: "objects.Employee"
+    label: "员工"
+    description: "在组织中任职并具有稳定身份的人员。"
+    status: "CONFIRMED"
+    source_refs: ["SRC-001", "SRC-002"]
+    identity:
+      property_ref: "properties.Employee.id"
+    properties:
+      id:
+        id: "properties.Employee.id"
+        label: "员工标识"
+        value_type_ref: "value-types.EmployeeId"
+        cardinality: "ONE"
+        required: true
+        mutable: false
+        status: "CONFIRMED"
+        source_refs: ["SRC-001", "SRC-002"]
+
+  Department:
+    id: "objects.Department"
+    label: "部门"
+    description: "承担组织职责并具有稳定身份的组织单元。"
+    status: "CONFIRMED"
+    source_refs: ["SRC-001", "SRC-002"]
+    identity:
+      property_ref: "properties.Department.id"
+    properties:
+      id:
+        id: "properties.Department.id"
+        label: "部门标识"
+        value_type_ref: "value-types.DepartmentId"
+        cardinality: "ONE"
+        required: true
+        mutable: false
+        status: "CONFIRMED"
+        source_refs: ["SRC-001", "SRC-002"]
+
+link_types:
+  EmployeeBelongsToDepartment:
+    id: "links.Employee.belongsToDepartment"
+    label: "员工属于部门"
+    inverse_label: "部门包含员工"
+    description: "表示员工当前所属的唯一部门。"
+    status: "CONFIRMED"
+    source_refs: ["SRC-001", "SRC-002"]
+    from:
+      object_type_ref: "objects.Employee"
+      role: "employee"
+    to:
+      object_type_ref: "objects.Department"
+      role: "department"
+    cardinality:
+      from_to: "ONE"
+      to_from: "ZERO_OR_MANY"

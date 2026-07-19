@@ -1,0 +1,4 @@
+interface:
+  display_name: "开发验收"
+  short_description: "基于已确认业务本体定义开发验收基线并裁决交付满足性结果"
+  default_prompt: "使用 $dev-verify 基于已确认业务本体为当前开发需求建立验收基线。"

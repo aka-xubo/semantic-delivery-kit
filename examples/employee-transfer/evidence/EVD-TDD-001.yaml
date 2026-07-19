@@ -1,0 +1,53 @@
+evidence:
+  id: "EVD-TDD-001"
+  baseline_ref: "BASELINE-001@1"
+  ac_ref: "AC-001"
+
+  observations:
+    - id: "OBS-EMPLOYEE"
+      ontology_ref: "organization@1.0.0#objects.Employee"
+      instance_value: "EMP-001"
+    - id: "OBS-ORIGINAL-DEPARTMENT"
+      ontology_ref: "organization@1.0.0#objects.Department"
+      instance_value: "DEP-OLD"
+    - id: "OBS-DESTINATION-DEPARTMENT"
+      ontology_ref: "organization@1.0.0#objects.Department"
+      instance_value: "DEP-NEW"
+
+  observed_preconditions:
+    relations:
+      - relation_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+        subject_observation_ref: "OBS-EMPLOYEE"
+        operator: "eq"
+        observed_target_ref: "OBS-ORIGINAL-DEPARTMENT"
+        artifact_ref: "ART-TDD-TEST"
+
+  executed_action:
+    action_ref: "BASELINE-001@1#actions.TransferEmployee"
+    artifact_ref: "ART-TDD-TEST"
+
+  observed_outcomes:
+    relations:
+      - relation_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+        subject_observation_ref: "OBS-EMPLOYEE"
+        operator: "eq"
+        observed_target_ref: "OBS-DESTINATION-DEPARTMENT"
+        artifact_ref: "ART-TDD-TEST"
+      - relation_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+        subject_observation_ref: "OBS-EMPLOYEE"
+        operator: "neq"
+        observed_target_ref: "OBS-ORIGINAL-DEPARTMENT"
+        artifact_ref: "ART-TDD-TEST"
+
+  artifacts:
+    - id: "ART-TDD-TEST"
+      type: "test_report"
+      location: "evidence/test-output.txt"
+      test_ref: "implementation/organization/employee_service_test.go#TestTransferEmployeeChangesDepartment"
+      command: "go test -v ./organization -run '^TestTransferEmployeeChangesDepartment$'"
+      working_directory: "implementation"
+      exit_code: 0
+      result: "passed"
+      production_code_refs:
+        - "implementation/organization/employee_service.go#EmployeeService.TransferEmployee"
+        - "implementation/organization/employee_service.go#Employee.TransferTo"

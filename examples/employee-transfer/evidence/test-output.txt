@@ -1,0 +1,4 @@
+=== RUN   TestTransferEmployeeChangesDepartment
+--- PASS: TestTransferEmployeeChangesDepartment (0.00s)
+PASS
+ok  	example.com/semantic-delivery-kit/employee-transfer/organization	0.447s

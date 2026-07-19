@@ -1,0 +1,55 @@
+{
+  "skill_name": "business-ontology",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "现有 organization@1.0.0 已定义 objects.Employee、objects.Department 和 links.Employee.belongsToDepartment。需求说‘支持将员工调入目标部门’。请解析本体，不要定义验收标准。",
+      "expected_output": "复用三个已确认条目并输出精确版本本体切片，不生成 Command、前置条件、后置条件或 AC。",
+      "files": [],
+      "expectations": [
+        "输出引用 organization@1.0.0#objects.Employee",
+        "输出引用 organization@1.0.0#objects.Department",
+        "输出引用 organization@1.0.0#links.Employee.belongsToDepartment",
+        "不创建 TransferEmployee Command",
+        "不生成 AC 或测试步骤"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "文档说‘每个审批任务归属于一个审批流程，一个审批流程可以包含多个审批任务’。项目尚无相关本体。请生成草稿，不要发布。",
+      "expected_output": "生成 ApprovalTask、ApprovalProcess 和 belongsTo Link 的 CANDIDATE 变更集，记录来源、基数和 Domain 归属依据，并等待人工确认。",
+      "files": [],
+      "expectations": [
+        "输出变更集状态为 PENDING_CONFIRMATION",
+        "对象和关系均为 CANDIDATE",
+        "Link 基数表达任务到流程为 ONE、流程到任务为 ZERO_OR_MANY 或 ONE_OR_MANY，并说明来源边界",
+        "不把候选直接标记为 CONFIRMED",
+        "不创建 Action、Query 或工程绑定"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "审批需求出现‘管理员’，现有 identity.User 和 authorization.Role，但材料没有说明这是全局管理员还是审批管理员。请处理本体归属。",
+      "expected_output": "复用已有 User/Role 作为候选上下文，但将管理员的确切语义和 Domain 归属标记为 UNRESOLVED，只提出关键澄清问题。",
+      "files": [],
+      "expectations": [
+        "不自动创建全局 Administrator",
+        "不因概念出现在审批需求中就直接归入 approval",
+        "输出 authorization 与 approval 等候选归属及理由",
+        "要求人工确认后才能发布"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "数据库中 employee 表有 department_id 外键，但没有业务文档或用户确认。请更新本体。",
+      "expected_output": "把外键作为工程来源和 Link 候选线索，不直接发布员工属于部门的正式业务关系。",
+      "files": [],
+      "expectations": [
+        "来源类型被识别为 DATABASE",
+        "关系最多为 CANDIDATE",
+        "明确数据库外键不能单独确认业务语义",
+        "列出需要人工确认的关系含义和基数"
+      ]
+    }
+  ]
+}

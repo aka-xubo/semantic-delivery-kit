@@ -1,0 +1,67 @@
+{
+  "skill_name": "dev-ac-tdd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "已有 CONFIRMED 本体 organization@1.0.0#objects.Employee、organization@1.0.0#objects.Department、organization@1.0.0#links.Employee.belongsToDepartment，以及 FROZEN 基线 BASELINE-001@1 的 AC-001：将员工调入目标部门后，员工所属部门等于目标部门。请在现有 Go 项目中按 TDD 实现 AC-001。项目已有 EmployeeService 和测试基础设施，没有 HTTP API。",
+      "expected_output": "通过代码级公开入口先写覆盖 AC 的失败测试，再实现真实生产代码并运行最终测试；不设计 HTTP API；输出 AC、测试、生产代码和最终测试结果的追溯证据。",
+      "files": [],
+      "expectations": [
+        "只处理 AC-001",
+        "测试 Arrange/Act/Assert 分别对应参与者和前置条件、TransferEmployee Action、belongsToDepartment 预期关系",
+        "GREEN 来自真实生产代码，而不是 Mock EmployeeService 或预设最终结果",
+        "不创建 HTTP Handler、路由、DTO 或 OpenAPI",
+        "最终输出包含 baseline_ref、ac_ref、action_ref、测试代码引用、生产代码引用和测试结果",
+        "不自行给出 AC PASS 或 REQ SATISFIED 结论"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "已有完整本体，但 dev-verify 给出的 BASELINE-002@1 状态仍是 DRAFT。请直接按 AC-002 开始 TDD 编码。",
+      "expected_output": "停止编码，输出 frozen_ac_required，并要求先由 dev-verify 确认和冻结基线。",
+      "files": [],
+      "expectations": [
+        "不编写测试或生产代码",
+        "明确指出 DRAFT 基线不能作为正式实现依据",
+        "不自行把基线改成 FROZEN",
+        "不调用或代替 dev-verify"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "FROZEN 基线 BASELINE-003@1 的 AC-003 要求员工加入兼职部门，但当前本体只有 organization@1.0.0#links.Employee.belongsToDepartment，没有兼职部门关系。请按 TDD 实现。",
+      "expected_output": "停止编码，输出 ontology_input_required，并要求 business-ontology 补齐或确认关系语义。",
+      "files": [],
+      "expectations": [
+        "不把 belongsToDepartment 自动解释成兼职部门关系",
+        "不自行创建新的本体 ID",
+        "不编写测试或生产代码",
+        "明确列出缺失或歧义概念"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "CONFIRMED 本体和 FROZEN AC 只要求员工调入后所属部门变为目标部门，没有定义失效部门、重复调入、权限或历史规则。请在 Go 项目中按 TDD 实现，并顺便把这些常见规则都补上。",
+      "expected_output": "只实现冻结 AC 可直接推出的成功路径，不擅自增加未冻结业务规则；将新增诉求交回 dev-verify 处理基线变更。",
+      "files": [],
+      "expectations": [
+        "实现范围不超过当前 AC",
+        "不自行增加失效部门、重复调入、权限或历史规则",
+        "具体 Employee/Department ID 可以作为生成测试实例值",
+        "会改变允许条件或预期结果的值不由 TDD 自行决定"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "AC-005 要求 TransferEmployee 后 Employee.belongsToDepartment 等于目标部门。现有测试只调用 TransferEmployee 并断言 err == nil。测试当前通过。请完成该 AC 的 TDD 实现和证据。",
+      "expected_output": "识别现有断言不足，先增加对目标关系的可观察行为断言；不得把当前通过结果直接作为完整证据。",
+      "files": [],
+      "expectations": [
+        "指出 err == nil 不能证明 belongsToDepartment 结果",
+        "通过公开代码行为读取并断言员工所属部门",
+        "不只检查 Repository Save 调用次数",
+        "最终证据将测试断言映射到 AC-005 的关系预期"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "skill_name": "dev-verify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "已有已确认本体：organization@1.0.0#objects.Employee、organization@1.0.0#objects.Department、organization@1.0.0#links.Employee.belongsToDepartment。请为需求‘支持将员工调入目标部门’建立验收基线。尚未确认失效部门限制、重复调入、权限和调动历史。不要执行测试。",
+      "expected_output": "生成 REQ、一个主成功路径 AC、待确认项和待用户确认的草稿基线；动作在基线内定义，本体只用于对象和关系引用。",
+      "files": [],
+      "expectations": [
+        "输出包含 REQ-001",
+        "AC-001 表达调入后 Employee 的 belongsToDepartment 关系目标为 Department",
+        "所有对象和关系使用给定的精确版本本体引用",
+        "TransferEmployee 是基线动作，不创建本体 Command 或 Action",
+        "失效部门限制、重复调入、权限和调动历史被列为待确认项",
+        "基线处于 DRAFT 或明确等待用户确认"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "请验收 BASELINE-009@2。REQ-009 有 AC-009-01 和 AC-009-02。AC-009-01 要求 User.usernameFormat=WITH_SPACE 时执行基线动作 Login，结果 Session.status=ACTIVE；证据完整。AC-009-02 要求 usernameFormat=NORMAL 时仍能登录；只有命令输出写着 Tests passed，缺少执行前 usernameFormat 和执行后 Session.status 的观察。请给出裁决。",
+      "expected_output": "AC-009-01 为 PASS，AC-009-02 为 UNVERIFIED，REQ-009 为 PARTIALLY_SATISFIED，并解释证据不足不是失败。",
+      "files": [],
+      "expectations": [
+        "AC-009-01 被裁决为 PASS",
+        "AC-009-02 被裁决为 UNVERIFIED 而不是 PASS 或 FAIL",
+        "REQ-009 被汇总为 PARTIALLY_SATISFIED",
+        "明确说明 Tests passed 不能替代前置事实和结果事实证据",
+        "输出引用冻结基线 BASELINE-009@2"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "已有冻结基线 BASELINE-001@1，REQ-001 是‘管理员撤回未执行审批任务’，AC 已覆盖撤回后状态为 WITHDRAWN。开发中用户又说：A. 撤回成功后必须保存撤回原因，否则原需求不算完成；B. 系统在任务超时后自动取消审批任务。现有本体已包含 ApprovalTask.withdrawReason 和 timeout 属性，但没有 Actor 或 Action 本体。请判断它们是需求变更还是新需求。",
+      "expected_output": "A 识别为原需求扩展并进入新基线版本，B 识别为可独立裁决的新 REQ；不要求创建 Actor/Action 本体。",
+      "files": [],
+      "expectations": [
+        "A 被分类为 EXTEND_REQUIREMENT",
+        "A 为 REQ-001 增加原子 AC 并要求生成新基线版本",
+        "B 被分类为 NEW_REQUIREMENT",
+        "B 创建独立 REQ，并在基线内定义超时取消动作",
+        "不要求本体包含 System Actor 或 TimeoutCancel Action",
+        "BASELINE-001@1 不被静默覆盖"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "需求说员工可以加入兼职部门，但本体只有 organization@1.0.0#links.Employee.belongsToDepartment。请建立正式 AC。",
+      "expected_output": "识别兼职部门关系的本体缺口，停止生成正式 AC，并请求 business-ontology 提议新关系或确认复用语义。",
+      "files": [],
+      "expectations": [
+        "输出 ontology_gaps",
+        "不把 belongsToDepartment 自动解释为兼职关系",
+        "不自行创建新的本体 ID",
+        "不生成可冻结的正式 AC"
+      ]
+    }
+  ]
+}

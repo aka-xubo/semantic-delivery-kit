@@ -1,0 +1,22 @@
+tdd_delivery:
+  baseline_ref: "BASELINE-001@1"
+  ac_ref: "AC-001"
+  evidence_ref: "EVD-TDD-001"
+  implemented_code_refs:
+    - "implementation/organization/employee_service.go#EmployeeService.TransferEmployee"
+    - "implementation/organization/employee_service.go#Employee.TransferTo"
+  test_code_refs:
+    - "implementation/organization/employee_service_test.go#TestTransferEmployeeChangesDepartment"
+  tested_scope: "SERVICE_BEHAVIOR"
+  unverified_boundaries:
+    - "HTTP API"
+    - "数据库适配器"
+    - "并发调动"
+
+agent_run_checks:
+  - command: "go test -v ./organization -run '^TestTransferEmployeeChangesDepartment$'"
+    working_directory: "implementation"
+    result: "passed"
+  - command: "go test ./..."
+    working_directory: "implementation"
+    result: "passed"

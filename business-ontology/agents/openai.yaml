@@ -1,0 +1,4 @@
+interface:
+  display_name: "业务本体"
+  short_description: "维护可追溯、可版本化的项目业务对象、属性、值与关系"
+  default_prompt: "使用 $business-ontology 从业务材料解析并维护项目业务本体草稿。"

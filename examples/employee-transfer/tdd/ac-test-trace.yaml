@@ -1,0 +1,42 @@
+ac_test_trace:
+  baseline_ref: "BASELINE-001@1"
+  ac_ref: "AC-001"
+
+  participants:
+    employee:
+      ontology_ref: "organization@1.0.0#objects.Employee"
+      test_binding: "employeeID"
+    original_department:
+      ontology_ref: "organization@1.0.0#objects.Department"
+      test_binding: "originalDepartmentID"
+    destination_department:
+      ontology_ref: "organization@1.0.0#objects.Department"
+      test_binding: "destinationDepartmentID"
+
+  preconditions:
+    - ontology_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+      test_arrangement: "repository.seed(Employee{ID: employeeID, DepartmentID: originalDepartmentID})"
+
+  action:
+    action_ref: "BASELINE-001@1#actions.TransferEmployee"
+    code_symbol: "organization.EmployeeService.TransferEmployee"
+    test_call: "service.TransferEmployee(ctx, employeeID, destinationDepartmentID)"
+
+  expected_outcomes:
+    - ontology_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+      operator: "eq"
+      test_assertion: "got.DepartmentID == destinationDepartmentID"
+    - ontology_ref: "organization@1.0.0#links.Employee.belongsToDepartment"
+      operator: "neq"
+      test_assertion: "got.DepartmentID != originalDepartmentID"
+
+test_values:
+  employee_id:
+    value: "EMP-001"
+    source: "GENERATED_TEST_INSTANCE"
+  original_department_id:
+    value: "DEP-OLD"
+    source: "GENERATED_TEST_INSTANCE"
+  destination_department_id:
+    value: "DEP-NEW"
+    source: "GENERATED_TEST_INSTANCE"

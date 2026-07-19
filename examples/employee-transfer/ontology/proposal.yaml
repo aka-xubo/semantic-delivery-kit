@@ -1,0 +1,71 @@
+change_set:
+  id: "OCS-20260719-001"
+  status: "PENDING_CONFIRMATION"
+  source_refs: ["SRC-001"]
+  changes:
+    - operation: "ADD"
+      ref: "organization#objects.Employee"
+      item_status: "CANDIDATE"
+      definition: "在组织中任职并具有稳定身份的人员。"
+      source_refs: ["SRC-001"]
+    - operation: "ADD"
+      ref: "organization#objects.Department"
+      item_status: "CANDIDATE"
+      definition: "承担组织职责并具有稳定身份的组织单元。"
+      source_refs: ["SRC-001"]
+    - operation: "ADD"
+      ref: "organization#value-types.EmployeeId"
+      item_status: "CANDIDATE"
+      definition: "员工的稳定标识值。"
+      source_refs: ["SRC-001"]
+    - operation: "ADD"
+      ref: "organization#value-types.DepartmentId"
+      item_status: "CANDIDATE"
+      definition: "部门的稳定标识值。"
+      source_refs: ["SRC-001"]
+    - operation: "ADD"
+      ref: "organization#links.Employee.belongsToDepartment"
+      item_status: "CANDIDATE"
+      definition: "员工当前归属于唯一部门。"
+      source_refs: ["SRC-001"]
+
+domain_assignment:
+  - ref: "organization#objects.Employee"
+    proposed_domain: "organization"
+    status: "PROPOSED"
+    reasons: ["员工的组织身份和归属关系由组织管理域维护。"]
+  - ref: "organization#objects.Department"
+    proposed_domain: "organization"
+    status: "PROPOSED"
+    reasons: ["部门的产生、变化和终止由组织管理域维护。"]
+  - ref: "organization#value-types.EmployeeId"
+    proposed_domain: "organization"
+    status: "PROPOSED"
+    reasons: ["该值类型用于标识组织管理域拥有的员工对象。"]
+  - ref: "organization#value-types.DepartmentId"
+    proposed_domain: "organization"
+    status: "PROPOSED"
+    reasons: ["该值类型用于标识组织管理域拥有的部门对象。"]
+  - ref: "organization#links.Employee.belongsToDepartment"
+    proposed_domain: "organization"
+    status: "PROPOSED"
+    reasons: ["员工所属部门关系的业务含义由组织管理域定义。"]
+
+source_trace:
+  - item_ref: "organization#objects.Employee"
+    source_ref: "SRC-001"
+    support: "DIRECT"
+  - item_ref: "organization#objects.Department"
+    source_ref: "SRC-001"
+    support: "DIRECT"
+  - item_ref: "organization#value-types.EmployeeId"
+    source_ref: "SRC-001"
+    support: "REQUIRED_IDENTITY_VALUE"
+  - item_ref: "organization#value-types.DepartmentId"
+    source_ref: "SRC-001"
+    support: "REQUIRED_IDENTITY_VALUE"
+  - item_ref: "organization#links.Employee.belongsToDepartment"
+    source_ref: "SRC-001"
+    support: "DIRECT"
+
+open_questions: []

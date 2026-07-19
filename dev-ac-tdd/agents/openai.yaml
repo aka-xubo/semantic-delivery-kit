@@ -1,0 +1,4 @@
+interface:
+  display_name: "AC 驱动 TDD"
+  short_description: "基于冻结 AC 以 TDD 实现真实业务代码并提交验收证据"
+  default_prompt: "使用 $dev-ac-tdd 基于当前冻结 AC 按测试驱动方式实现代码并输出验证证据。"

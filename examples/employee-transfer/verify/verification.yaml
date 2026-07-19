@@ -1,0 +1,22 @@
+verification:
+  baseline_ref: "BASELINE-001@1"
+  evidence_scope: "自包含示例中的 EmployeeService 行为"
+  acceptance_criteria:
+    - ac_ref: "AC-001"
+      status: "PASS"
+      reason: "测试建立了员工属于原部门的前置关系，通过真实 EmployeeService.TransferEmployee 代码路径执行基线动作，并观察到唯一所属部门变为目标部门且不再等于原部门。测试结果、断言和生产代码引用均可复核。"
+      evidence_refs: ["EVD-TDD-001"]
+      evidence_coverage:
+        preconditions: "COVERED"
+        executed_action: "COVERED"
+        expected_relations: "COVERED"
+        artifact_trace: "COVERED"
+      missing_evidence: []
+  requirements:
+    - req_ref: "REQ-001"
+      status: "SATISFIED"
+      reason: "REQ-001 仅包含 AC-001，且 AC-001 已通过。"
+  unverified_boundaries:
+    - "HTTP API"
+    - "数据库适配器"
+    - "并发调动"
